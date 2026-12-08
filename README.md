@@ -42,6 +42,30 @@ No account on someone else's server, no subscription, no ads, no telemetry. One
 The [in-browser demo](https://opengym.ch/demo/) is the real app with example data,
 if you want to try it before installing anything.
 
+## Run it locally
+
+With Docker (with Compose):
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Open <http://localhost:8080> (the default `WEB_PORT`) and tap **Create profile**. The `.env.example`
+defaults (`RP_ID=localhost`, `ORIGIN=http://localhost:8080`, `WEB_PORT=8080`) already work locally,
+so a plain copy needs nothing filled in.
+
+From source, with Node 22:
+
+```bash
+cd api && npm ci && DATA_DIR=./data npm start
+cd ../frontend && npm ci && npm run dev
+```
+
+`npm start` runs the API on `:3000`; `npm run dev` starts Vite and proxies `/api` to
+`http://127.0.0.1:3000` (see `frontend/vite.config.js`). Note: the API's `DATA_DIR` defaults to
+`/data`, which only exists inside the Docker image, so set it when running from source.
+
 ## Features
 
 **Planning**
